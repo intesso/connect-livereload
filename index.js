@@ -121,24 +121,23 @@ module.exports = function livereload(opt) {
       return true;
     };
 
-    res.writeHead = function() {
-      if (arguments[1]) {
-        var headers;
-        if (typeof arguments[1] === 'object') {
-          headers = arguments[1];
-        } else if (arguments[2] && typeof arguments[2] === 'object') {
-          headers = arguments[2];
-        }
-        if (headers) {
-          for (var name in Object.keys(headers)) {
-            if (/content-length/i.test(name)) {
-              delete headers[name];
-            }
-          }
-        }
+    res.writeHead = function(statusCode) {
+      res.statusCode = statusCode;
+      var headers;
+      if (typeof arguments[1] === 'object') {
+        headers = arguments[1];
+      } else if (typeof arguments[2] === 'object') {
+        headers = arguments[2];
+      } else {
+        return;
       }
-
-      writeHead.apply(res, arguments);
+      if (headers) {
+        Object.keys(headers).forEach(function (key) {
+          if (key.toLowerCase() !== 'content-length') {
+            res.setHeader(key, headers[key]);
+          }
+        });
+      }
     };
 
     res.end = function(string, encoding) {
