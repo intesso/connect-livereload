@@ -121,7 +121,24 @@ module.exports = function livereload(opt) {
       return true;
     };
 
-    res.writeHead = function() {};
+    res.writeHead = function(statusCode) {
+      res.statusCode = statusCode;
+      var headers;
+      if (typeof arguments[1] === 'object') {
+        headers = arguments[1];
+      } else if (typeof arguments[2] === 'object') {
+        headers = arguments[2];
+      } else {
+        return;
+      }
+      if (headers) {
+        Object.keys(headers).forEach(function (key) {
+          if (key.toLowerCase() !== 'content-length') {
+            res.setHeader(key, headers[key]);
+          }
+        });
+      }
+    };
 
     res.end = function(string, encoding) {
       restore();
