@@ -16,6 +16,9 @@ module.exports = function livereload(opt) {
   var port = opt.port || 35729;
   var src = opt.src || "' + (location.protocol || 'http:') + '//' + (location.hostname || 'localhost') + ':" + port + "/livereload.js?snipver=1";
   var snippet = "\n<script type=\"text/javascript\">document.write('<script src=\"" + src + "\" type=\"text/javascript\"><\\/script>')</script>\n";
+  ignore = ignore.map(function(e) {
+    return new RegExp(e.replace('\.', '\\.') + '$');
+  });
 
   // helper functions
   var regex = (function() {
@@ -74,7 +77,7 @@ module.exports = function livereload(opt) {
     var ignored = false;
     if (!url) return true;
     ignore.forEach(function(item) {
-      if (~url.indexOf(item)) {
+      if (item.test(url)) {
         ignored = true;
       }
     });
