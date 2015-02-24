@@ -21,7 +21,7 @@ module.exports = function livereload(opt) {
   var hostname = opt.hostname || 'localhost';
   var port = opt.port || 35729;
   var src = opt.src || "//' + (location.hostname || '" + hostname + "') + ':" + port + "/livereload.js?snipver=1";
-  var snippet = "\n<script>//<![CDATA[\ndocument.write('<script src=\"" + src + "\"><\\/script>')\n//]]></script>\n";
+  var snippet = "\n<script>//<![CDATA[\nvar node = document.createElement('script'); node.setAttribute('src', '" + src + "'); document.body.appendChild(node);\n//]]></script>\n";
 
   // helper functions
   var regex = (function () {
