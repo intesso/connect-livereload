@@ -106,7 +106,7 @@ describe('GET /stream-static-small-chunks', function () {
   })
 });
 
-describe('GET /stream-static range', function () {
+describe('GET /static range', function () {
   it('respond without script', function (done) {
     request(app)
       .get('/static.html')
