@@ -106,3 +106,19 @@ describe('GET /stream-static-small-chunks', function () {
   })
 });
 
+describe('GET /static range', function () {
+  it('respond without script', function (done) {
+    request(app)
+      .get('/static.html')
+      .set('Accept', 'text/html')
+      .set('Range', 'bytes=0-99')
+      .expect(206)
+      .end(function (err, res) {
+        var match = res.text.match(/35729\/livereload.js/);
+        assert(!match);
+        assert(Number(res.headers['content-length']) === 100)
+        if (err) return done(err);
+        done();
+      });
+  })
+});

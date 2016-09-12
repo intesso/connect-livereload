@@ -77,7 +77,8 @@ module.exports = function livereload(opt) {
 
   function accept(req) {
     var ha = req.headers["accept"];
-    if (!ha) return false;
+    var ra = req.headers["range"];
+    if (!ha || ra) return false;
     return (~ha.indexOf("html"));
   }
 
