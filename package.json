@@ -25,7 +25,7 @@
     "livereload",
     "live-reload"
   ],
-  "repository": "git://github.com/intesso/connect-livereload",
+  "repository": "git+https://github.com/intesso/connect-livereload.git",
   "main": "index",
   "license": "MIT",
   "engines": {
