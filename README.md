@@ -155,7 +155,7 @@ tests
 =====
 run the tests with
 ```
-mocha
+npm test
 ```
 
 license
